@@ -1,339 +1,342 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Portafolio Profesional - Octavio Torres">
+  <meta name="author" content="Octavio Torres">
 
-  <head>
+  <title>Octavio Torres | Desarrollador Front-End & Ingeniero Electricista</title>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Resume - Octavio Torres">
-    <meta name="author" content="Octavio Torres">
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <title>Resume - Octavio Torres</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom styles -->
+  <link href="css/resume.css" rel="stylesheet">
+</head>
 
-    <!-- Custom fonts for this template -->
-    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet">
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css">
+<body id="page-top" data-theme="dark">
 
-    <!-- Custom styles for this template -->
-    <link href="css/resume.css" rel="stylesheet">
+  <!-- Custom cursor background effect -->
+  <div class="cursor-glow" id="cursor-glow"></div>
 
-  </head>
-
-  <body id="page-top">
-
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-      <a class="navbar-brand js-scroll-trigger" href="#page-top">
-        <span class="d-block d-lg-none">Octavio Torres</span>
-        <span class="d-none d-lg-block">
-          <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="img/octa.jpeg" alt="">
-        </span>
+  <!-- Floating Navigation -->
+  <nav class="navbar" id="mainNav">
+    <div class="nav-container">
+      <a class="nav-logo" href="#page-top">
+        <span class="logo-text">Octavio<span class="text-accent">.</span>Torres</span>
       </a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+      
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#about">Acerca de</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#experience">Experiencia</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#education">Educación</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#awards">HERRAMIENTAS &amp; PREPARACIÓN</a>
-          </li>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="#about">Acerca de</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Formación</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certificados</a></li>
         </ul>
       </div>
-    </nav>
 
-    <div class="container-fluid p-0">
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+          <i class="fas fa-moon icon-dark"></i>
+          <i class="fas fa-sun icon-light"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
 
-      <section class="resume-section p-3 p-lg-5 d-flex d-column" id="about">
-        <div class="my-auto">
-          <h1 class="mb-0">Octavio
-            <span class="text-primary">Torres</span>
+  <!-- Main Container -->
+  <main class="content-container">
+
+    <!-- HERO SECTION -->
+    <section class="section hero-section" id="about">
+      <div class="hero-content">
+        <div class="hero-text-side">
+          <div class="badge-glow">Disponible para nuevos proyectos</div>
+          <h1 class="hero-title">
+            Hola, soy <span class="text-gradient">Octavio Torres</span>
           </h1>
-          <div class="subheading mb-5">Ciudad de Mérida · Mérida Venezuela · (+58) 416-978-0012 ·
-            <a href="mailto:octa022@gmail.com">octa022@gmail.com</a>
-          </div>
-          <p class="lead mb-5">
-            "Experiencia en el Desarrollo Front-End, Diseño y Maquetado de Interfaces Web/Móvil Adaptables para una excelente Experiencia de Usuario."
+          <h2 class="hero-subtitle">
+            <span class="typewriter" id="typewriter-text" data-words='["Desarrollador Front-End", "Ingeniero Electricista", "Especialista en Hardware-Software"]'></span>
+            <span class="typewriter-cursor">|</span>
+          </h2>
+          <p class="hero-description">
+            Experiencia en el Desarrollo Front-End, Diseño y Maquetado de Interfaces Web y Móviles Adaptables. Apasionado por la electrónica, la automatización y la búsqueda de soluciones robustas para una excelente experiencia de usuario.
           </p>
-
-          <p class="lead mb-5">Desarrollador Front-End. Con mentalidad de Continua Superación, Búsqueda de Soluciones, Autodidacta, Emprendedor, Trabajo en Equipo, Organización, Sencillez y Honestidad.</p>
-          <!-- <p class="lead mb-5">Especializado en el Área de la Electrónica, Desarrollador de Hardware y Software. Con mentalidad de Continua Superación, Búsqueda de Soluciones, Autodidacta, Emprendedor, Trabajo en Equipo, Organización, Sencillez y Honestidad.</p> -->
-          <div class="social-icons">
-            <a href="https://www.linkedin.com/in/octavio-torres/" target="_blank">
+          
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/octavio-torres/" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="social-btn">
               <i class="fab fa-linkedin-in"></i>
             </a>
-            <a href="https://github.com/octa022" target="_blank">
+            <a href="https://github.com/octa022" target="_blank" rel="noopener noreferrer" title="GitHub" class="social-btn">
               <i class="fab fa-github"></i>
             </a>
-            <a href="https://gitlab.com/octa022" target="_blank">
+            <a href="https://gitlab.com/octa022" target="_blank" rel="noopener noreferrer" title="GitLab" class="social-btn">
               <i class="fab fa-gitlab"></i>
             </a>
-            <a href="https://codepen.com/octa022" target="_blank">
+            <a href="https://codepen.com/octa022" target="_blank" rel="noopener noreferrer" title="CodePen" class="social-btn">
               <i class="fab fa-codepen"></i>
             </a>
-            <!-- <a href="#">
-              <i class="fab fa-twitter"></i>
+          </div>
+
+          <div class="hero-cta">
+            <a href="mailto:octa022@gmail.com" class="btn btn-primary">
+              <i class="fas fa-envelope"></i> Contactar conmigo
             </a>
-            <a href="#">
-              <i class="fab fa-facebook-f"></i>
-            </a> -->
+            <a href="#experience" class="btn btn-secondary">Ver Experiencia</a>
           </div>
         </div>
-      </section>
 
-      <hr class="m-0">
-
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="experience">
-        <div class="my-auto">
-          <h2 class="mb-5">Experiencia</h2>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Desarrollador De Aplicaciones Web</h3>
-              <div class="subheading mb-3">ANALITICOM</div>
-              <p>- Desarrollo Web, Realización de módulos y funcionalidades en diversos proyectos, inclinado al área del FrontEnd.</p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">FEB 2018 - ACTUALIDAD</span>
+        <div class="hero-visual-side">
+          <div class="profile-card-wrapper">
+            <div class="profile-glow"></div>
+            <div class="profile-card">
+              <img src="img/octa.jpeg" alt="Octavio Torres" class="profile-img">
+              <div class="profile-info">
+                <h3>Octavio Torres</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Mérida, Venezuela</p>
+                <p class="profile-contact"><i class="fas fa-phone-alt"></i> (+58) 416-978-0012</p>
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Analista de Desarrollo de Tecnologías Libres</h3>
-              <div class="subheading mb-3">CENDITEL</div>
-              <p>- Desarrollador de Hardware – Software.</p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">MAR 2017 - ENE 2018</span>
-            </div>
+    <!-- EXPERIENCE SECTION -->
+    <section class="section scroll-anim" id="experience">
+      <div class="section-header">
+        <span class="section-tagline">Mi Trayectoria</span>
+        <h2 class="section-title">Experiencia Profesional</h2>
+      </div>
+
+      <div class="timeline">
+        <!-- Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">FEB 2018 - ACTUALIDAD</div>
+          <div class="timeline-content card-glow">
+            <h3 class="timeline-role">Desarrollador De Aplicaciones Web</h3>
+            <span class="timeline-company">ANALITICOM</span>
+            <p class="timeline-desc">
+              Desarrollo web enfocado en la realización de módulos y funcionalidades en diversos proyectos comerciales y gubernamentales. Inclinación principal en el diseño e implementación del área Front-End utilizando estándares de accesibilidad y UI adaptables.
+            </p>
           </div>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Técnico Integral / O & M Energía CANTV</h3>
-              <div class="subheading mb-3">ENERGIA CANTV-MÉRIDA</div>
-              <p>
-                - Mantenimiento de sistema de Energía de las Centrales Telefónicas. <br>
-                - Climatización de Equipos de Telecomunicaciones. <br>
-                -Automatización de Grupos Electrógenos, Tableros de Transferencia, A/A.
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">AGO 2015 - MAR 2017</span>
-            </div>
-          </div>
-
-          <!-- <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Senior Web Developer</h3>
-              <div class="subheading mb-3">Intelitec Solutions</div>
-              <p>Bring to the table win-win survival strategies to ensure proactive domination. At the end of the day, going forward, a new normal that has evolved from generation X is on the runway heading towards a streamlined cloud solution. User generated content in real-time will have multiple touchpoints for offshoring.</p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">March 2013 - Present</span>
-            </div>
-          </div>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Web Developer</h3>
-              <div class="subheading mb-3">Intelitec Solutions</div>
-              <p>Capitalize on low hanging fruit to identify a ballpark value added activity to beta test. Override the digital divide with additional clickthroughs from DevOps. Nanotechnology immersion along the information highway will close the loop on focusing solely on the bottom line.</p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">December 2011 - March 2013</span>
-            </div>
-          </div>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Junior Web Designer</h3>
-              <div class="subheading mb-3">Shout! Media Productions</div>
-              <p>Podcasting operational change management inside of workflows to establish a framework. Taking seamless key performance indicators offline to maximise the long tail. Keeping your eye on the ball while performing a deep dive on the start-up mentality to derive convergence on cross-platform integration.</p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">July 2010 - December 2011</span>
-            </div>
-          </div>
-
-          <div class="resume-item d-flex flex-column flex-md-row">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Web Design Intern</h3>
-              <div class="subheading mb-3">Shout! Media Productions</div>
-              <p>Collaboratively administrate empowered markets via plug-and-play networks. Dynamically procrastinate B2C users after installed base benefits. Dramatically visualize customer directed convergence without revolutionary ROI.</p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">September 2008 - June 2010</span>
-            </div>
-          </div> -->
-
         </div>
 
-      </section>
-
-      <hr class="m-0">
-
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="education">
-        <div class="my-auto">
-          <h2 class="mb-5">Educación</h2>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Universidad de los Andes</h3>
-              <div class="subheading mb-3">Magíster en Telecomunicaciones</div>
-              <div>Telecomunicaciones</div>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">2017 - ACTUALIDAD</span>
-            </div>
+        <!-- Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">MAR 2017 - ENE 2018</div>
+          <div class="timeline-content card-glow">
+            <h3 class="timeline-role">Analista de Desarrollo de Tecnologías Libres</h3>
+            <span class="timeline-company">CENDITEL</span>
+            <p class="timeline-desc">
+              Desarrollador de sistemas híbridos de hardware y software bajo estándares libres. Colaboración en el diseño de circuitos impresos y desarrollo de firmware/software de control.
+            </p>
           </div>
+        </div>
 
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Universidad de los Andes</h3>
-              <div class="subheading mb-3">Ingeniero Electricista</div>
-              <div>Area de Electronica</div>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">2008 - 2015</span>
-            </div>
+        <!-- Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">AGO 2015 - MAR 2017</div>
+          <div class="timeline-content card-glow">
+            <h3 class="timeline-role">Técnico Integral / O & M Energía</h3>
+            <span class="timeline-company">CANTV (Mérida)</span>
+            <p class="timeline-desc">
+              Mantenimiento preventivo y correctivo de sistemas de energía y potencia de centrales telefónicas de telecomunicaciones. Climatización de salas de equipos críticos y automatización de grupos electrógenos, tableros de transferencia automática y sistemas de A/A.
+            </p>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">University of Colorado Boulder</h3>
-              <div class="subheading mb-3">Bachelor of Science</div>
-              <div>Computer Science - Web Development Track</div>
-              <p>GPA: 3.23</p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">August 2006 - May 2010</span>
-            </div>
+    <!-- SKILLS SECTION -->
+    <section class="section scroll-anim" id="skills">
+      <div class="section-header">
+        <span class="section-tagline">Mis Habilidades</span>
+        <h2 class="section-title">Herramientas & Especialidades</h2>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Frontend Card -->
+        <div class="skills-category-card card-glow">
+          <div class="skills-icon"><i class="fas fa-code"></i></div>
+          <h3>Frontend Development</h3>
+          <div class="skills-list">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript (ES6+)</span>
+            <span class="skill-tag">VueJS</span>
+            <span class="skill-tag">VuetifyJS</span>
+            <span class="skill-tag">Bootstrap</span>
+            <span class="skill-tag">Responsive Design</span>
           </div>
-
-          <div class="resume-item d-flex flex-column flex-md-row">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">James Buchanan High School</h3>
-              <div class="subheading mb-3">Technology Magnet Program</div>
-              <p>GPA: 3.56</p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">August 2002 - May 2006</span>
-            </div>
-          </div> -->
-
         </div>
-      </section>
 
-      <hr class="m-0">
-
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="awards">
-        <div class="my-auto">
-          <h2 class="mb-5">HERRAMIENTAS &amp; PREPARACIÓN</h2>
-          <ul class="fa-ul mb-0">
-            <li>
-              <i class="fa-li fab fa-html5"></i>HTML</li>
-            <li>
-              <i class="fa-li fab fa-css3"></i>CSS</li>
-            <li>
-              <li>
-              <i class="fa-li fab fa-js"></i>JavaScript</li>
-            <li>
-              <i class="fa-li fab fa-bootstrap"></i>Bootstrap</li>
-            <li>
-              <i class="fa-li fab fa-vuejs"></i>VueJS</li>
-            <li>
-              <i class="fa-li fab fa-vuejs"></i>VuetifyJS</li>
-            <li>
-              <i class="fa-li fab fa-python"></i>Python</li>
-            <li>
-              <i class="fa-li fab fa-php"></i>PHP</li>
-            <li>
-              <i class="fa-li fab fa-symfony"></i>symfony</li>
-            <li>
-              <i class="fa-li fab fa-python"></i>Django</li>
-            <li>
-              <i class="fa-li fas fa-database"></i>MySQL</li>
-            <li>
-              <i class="fa-li fas fa-database"></i>PostgreSQL</li>
-            <li>
-              <i class="fa-li fab fa-github-alt"></i>Github</li>
-            <li>
-              <i class="fa-li fab fa-gitlab"></i>gitlab</li>
-            <li>
-              <i class="fa-li fas fa-paint-brush"></i>GIMP</li>
-            <li>
-              <i class="fa-li fas fa-paint-brush"></i>Photoshop</li>
-            <li>
-              <i class="fa-li fas fa-pencil-ruler"></i>AutoCAD</li>
-              <li>
-              <i class="fa-li fab fa-cuttlefish"></i>C</li>
-            <li>
-              <i class="fa-li fas fa-microchip"></i>Proteus</li>
-            <li>
-              <i class="fa-li fas fa-microchip"></i>KiCad</li>
-            <li>
-              <i class="fa-li fas fa-microchip"></i>MicroBasic</li>
-            <li>
-              <i class="fa-li fas fa-laptop-code"></i>Matlab</li>
-          </ul>
+        <!-- Backend & DB Card -->
+        <div class="skills-category-card card-glow">
+          <div class="skills-icon"><i class="fas fa-server"></i></div>
+          <h3>Backend & Base de Datos</h3>
+          <div class="skills-list">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Django</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">Symfony</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">Git / GitHub / GitLab</span>
+          </div>
         </div>
-      </section>
 
-      <hr class="m-0">
-
-      <!-- <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="awards">
-        <div class="my-auto">
-          <h2 class="mb-5">Reconocimientos &amp; Certificados</h2>
-          <ul class="fa-ul mb-0">
-            <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>Electrónica: Electrotecnia y Medidas - 2015.</li>
-            <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>Diseño y Elaboración de Circuitos Impresos - 2015 .</li>
-            <li>
-              <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>Certificado como Preparador / Otorgado por la Universidad de los Andes - 2014.</li>
-            <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>XHTML/XML/CSS - 2013.</li>
-            <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>Programación en Python -2013.</li>
-            <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>Base de datos MySQL - 2013.</li>
-            <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>
-              Autolocalización de Robots Móviles: Una revisión de Métodos y Tendencias - 2010.</li>
-            <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>
-              Usando FlowCode como Herramienta de Instrumentación Básica de Microcontroladores - 2010.</li>
-          </ul>
+        <!-- Electronics Card -->
+        <div class="skills-category-card card-glow">
+          <div class="skills-icon"><i class="fas fa-microchip"></i></div>
+          <h3>Hardware & Electrónica</h3>
+          <div class="skills-list">
+            <span class="skill-tag">Lenguaje C</span>
+            <span class="skill-tag">Proteus</span>
+            <span class="skill-tag">KiCad (PCB Design)</span>
+            <span class="skill-tag">MicroBasic</span>
+            <span class="skill-tag">Matlab</span>
+            <span class="skill-tag">Sistemas de Energía</span>
+            <span class="skill-tag">Automatización</span>
+          </div>
         </div>
-      </section> -->
+      </div>
+    </section>
 
+    <!-- EDUCATION SECTION -->
+    <section class="section scroll-anim" id="education">
+      <div class="section-header">
+        <span class="section-tagline">Formación Académica</span>
+        <h2 class="section-title">Educación</h2>
+      </div>
+
+      <div class="education-grid">
+        <!-- Card 1 -->
+        <div class="education-card card-glow">
+          <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="edu-details">
+            <span class="edu-date">2017 - ACTUALIDAD</span>
+            <h3>Magíster en Telecomunicaciones</h3>
+            <h4>Universidad de los Andes</h4>
+            <p>Área de investigación centrada en redes de telecomunicaciones, procesamiento de señales y sistemas móviles.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="education-card card-glow">
+          <div class="edu-icon"><i class="fas fa-university"></i></div>
+          <div class="edu-details">
+            <span class="edu-date">2008 - 2015</span>
+            <h3>Ingeniero Electricista</h3>
+            <h4>Universidad de los Andes</h4>
+            <p>Mención Electrónica. Desarrollo de competencias en circuitos impresos (PCB), microcontroladores, automatización industrial e instrumentación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section class="section scroll-anim" id="certifications">
+      <div class="section-header">
+        <span class="section-tagline">Cursos y Reconocimientos</span>
+        <h2 class="section-title">Certificaciones</h2>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card card-glow">
+          <i class="fas fa-award cert-icon"></i>
+          <div>
+            <h3>Electrónica: Electrotecnia y Medidas</h3>
+            <span>ULA · 2015</span>
+          </div>
+        </div>
+        
+        <div class="cert-card card-glow">
+          <i class="fas fa-award cert-icon"></i>
+          <div>
+            <h3>Diseño y Elaboración de Circuitos Impresos</h3>
+            <span>ULA · 2015</span>
+          </div>
+        </div>
+
+        <div class="cert-card card-glow">
+          <i class="fas fa-award cert-icon"></i>
+          <div>
+            <h3>Certificado como Preparador Docente</h3>
+            <span>Universidad de los Andes · 2014</span>
+          </div>
+        </div>
+
+        <div class="cert-card card-glow">
+          <i class="fas fa-award cert-icon"></i>
+          <div>
+            <h3>XHTML/XML/CSS Avanzado</h3>
+            <span>2013</span>
+          </div>
+        </div>
+
+        <div class="cert-card card-glow">
+          <i class="fas fa-award cert-icon"></i>
+          <div>
+            <h3>Programación en Python</h3>
+            <span>2013</span>
+          </div>
+        </div>
+
+        <div class="cert-card card-glow">
+          <i class="fas fa-award cert-icon"></i>
+          <div>
+            <h3>Bases de Datos MySQL</h3>
+            <span>2013</span>
+          </div>
+        </div>
+
+        <div class="cert-card card-glow">
+          <i class="fas fa-award cert-icon"></i>
+          <div>
+            <h3>Robótica: Autolocalización de Robots Móviles</h3>
+            <span>2010</span>
+          </div>
+        </div>
+
+        <div class="cert-card card-glow">
+          <i class="fas fa-award cert-icon"></i>
+          <div>
+            <h3>Instrumentación Básica de Microcontroladores (FlowCode)</h3>
+            <span>2010</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 Octavio Torres. Todos los derechos reservados.</p>
+      <p class="footer-tech">Diseñado a medida con HTML, Vanilla CSS & JS.</p>
     </div>
+  </footer>
 
-    <!-- Bootstrap core JavaScript -->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- Core JavaScript -->
+  <script src="js/resume.js"></script>
 
-    <!-- Plugin JavaScript -->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-
-    <!-- Custom scripts for this template -->
-    <script src="js/resume.js"></script>
-
-  </body>
-
+</body>
 </html>
