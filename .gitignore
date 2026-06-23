@@ -1,0 +1,15 @@
+# IA Agent guidelines
+AGENTS.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

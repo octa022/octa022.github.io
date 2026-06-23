@@ -9,14 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Cargar preferencia guardada o detectar del sistema
   const savedTheme = localStorage.getItem('theme');
   const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let defaultTheme = 'dark';
 
   if (savedTheme) {
-    body.setAttribute('data-theme', savedTheme);
+    defaultTheme = savedTheme;
   } else if (systemPrefersDark) {
-    body.setAttribute('data-theme', 'dark');
+    defaultTheme = 'dark';
   } else {
-    body.setAttribute('data-theme', 'light');
+    defaultTheme = 'light';
   }
+  
+  body.setAttribute('data-theme', defaultTheme);
+  themeToggle.setAttribute('aria-label', defaultTheme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
 
   // Event Listener para alternar el tema
   themeToggle.addEventListener('click', () => {
@@ -24,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     body.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
+    themeToggle.setAttribute('aria-label', newTheme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
   });
 
   // ==========================================
@@ -33,9 +38,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const navMenu = document.getElementById('navMenu');
   const navLinks = document.querySelectorAll('.nav-link');
 
+  // Inicializar estados aria
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-label', 'Abrir menú');
+
   navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('open');
+    const isOpen = navToggle.classList.toggle('open');
     navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
   });
 
   // Cerrar menú al hacer clic en un enlace
@@ -43,6 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => {
       navToggle.classList.remove('open');
       navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Abrir menú');
     });
   });
 

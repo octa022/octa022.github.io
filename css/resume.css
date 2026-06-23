@@ -11,7 +11,7 @@
   
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #8295ac;
   
   --color-accent: #2979ff;       /* Azul Neón */
   --color-accent-rgb: 41, 121, 255;
@@ -42,7 +42,7 @@
   
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #4b5563;
   
   --color-accent: #2563eb;       /* Azul Real */
   --color-accent-rgb: 37, 99, 235;
@@ -945,5 +945,63 @@ a:hover {
   .footer-content {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD Y ENFOQUE (A11Y)
+   ========================================== */
+
+/* Enlace Saltar al Contenido */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1.5rem;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+  color: #ffffff !important;
+  padding: 0.75rem 1.5rem;
+  z-index: 9999;
+  border-radius: var(--border-radius);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-glow);
+  transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skip-link:focus {
+  top: 1.5rem;
+  outline: 3px solid #ffffff;
+  outline-offset: -4px;
+}
+
+/* Contorno de Enfoque Teclado Personalizado (Lighthouse & WCAG 2.4.7) */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible,
+.social-btn:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Respetar preferencia de reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
