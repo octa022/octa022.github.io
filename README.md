@@ -1,74 +1,58 @@
-# [Start Bootstrap - Resume](https://startbootstrap.com/template-overviews/resume/)
+# Portafolio Personal - Octavio Torres
 
-[Resume](https://startbootstrap.com/template-overviews/resume/) is a resume and CV theme for [Bootstrap](http://getbootstrap.com/) created by [Start Bootstrap](http://startbootstrap.com/). This theme features a fixed sidebar with content sections to build a simple, yet elegant resume.
+Este repositorio contiene el código fuente de mi sitio web de portafolio y currículum (CV) personal, alojado en GitHub Pages en [octa022.github.io](https://octa022.github.io/).
 
-## Preview
+El sitio ha sido completamente rediseñado y modernizado en **junio de 2026** para ofrecer una experiencia estética premium, interactiva y ultra rápida.
 
-[![Resume Preview](https://startbootstrap.com/assets/img/templates/resume.jpg)](https://blackrockdigital.github.io/startbootstrap-resume/)
+---
 
-**[View Live Preview](https://blackrockdigital.github.io/startbootstrap-resume/)**
+## 🎨 Características del Diseño
 
-## Status
+*   **Dark-First & Glow:** Estética oscura predeterminada con sutiles efectos de brillo neón en contornos y tarjetas interactivas.
+*   **Modo Claro / Oscuro:** Alternador de tema funcional ubicado en el menú superior con almacenamiento de preferencia local (`localStorage`).
+*   **Efecto Cursor Glow:** Un sutil gradiente radial sigue el puntero del mouse en pantallas de escritorio para aportar dinamismo.
+*   **Efecto Máquina de Escribir:** Animación nativa sobre el subtítulo de la presentación para alternar dinámicamente los roles profesionales.
+*   **Animaciones de Scroll:** Los elementos de la trayectoria y habilidades se deslizan con suavidad al entrar en el campo de visión del usuario mediante `IntersectionObserver`.
+*   **Navegación Inteligente (ScrollSpy):** El menú superior flotante tiene efecto esmerilado (*glassmorphism*) y detecta automáticamente en qué sección te encuentras para resaltarla.
 
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/BlackrockDigital/startbootstrap-resume/master/LICENSE)
-[![npm version](https://img.shields.io/npm/v/startbootstrap-resume.svg)](https://www.npmjs.com/package/startbootstrap-resume)
-[![Build Status](https://travis-ci.org/BlackrockDigital/startbootstrap-resume.svg?branch=master)](https://travis-ci.org/BlackrockDigital/startbootstrap-resume)
-[![dependencies Status](https://david-dm.org/BlackrockDigital/startbootstrap-resume/status.svg)](https://david-dm.org/BlackrockDigital/startbootstrap-resume)
-[![devDependencies Status](https://david-dm.org/BlackrockDigital/startbootstrap-resume/dev-status.svg)](https://david-dm.org/BlackrockDigital/startbootstrap-resume?type=dev)
+---
 
-## Download and Installation
+## 🛠️ Tecnologías y Rendimiento
 
-To begin using this template, choose one of the following options to get started:
-* [Download the latest release on Start Bootstrap](https://startbootstrap.com/template-overviews/resume/)
-* Install via npm: `npm i startbootstrap-resume`
-* Clone the repo: `git clone https://github.com/BlackrockDigital/startbootstrap-resume.git`
-* [Fork, Clone, or Download on GitHub](https://github.com/BlackrockDigital/startbootstrap-resume)
+Para maximizar la velocidad y simplificar el mantenimiento, se eliminaron todas las dependencias pesadas:
+*   **Sin jQuery:** Toda la interactividad está construida en **Vanilla JavaScript** (ES6+).
+*   **Sin Bootstrap:** Estilos construidos a medida con **Vanilla CSS** utilizando variables de CSS, Flexbox y CSS Grid.
+*   **Iconografía:** FontAwesome cargado de forma optimizada mediante CDN.
+*   **Tipografía:** Fuentes premium `Outfit` e `Inter` provistas por Google Fonts.
 
-## Usage
+---
 
-### Basic Usage
+## 📁 Estructura del Proyecto
 
-After downloading, simply edit the HTML and CSS files included with the template in your favorite text editor to make changes. These are the only files you need to worry about, you can ignore everything else! To preview the changes you make to the code, you can open the `index.html` file in your web browser.
+```
+├── css/
+│   └── resume.css         # Hoja de estilos con variables de diseño, temas y animaciones
+├── js/
+│   └── resume.js          # Lógica en JS nativo (ScrollSpy, temas, typewriter, cursor glow)
+├── img/
+│   └── octa.jpeg          # Fotografía de perfil profesional
+├── index.html             # Estructura del sitio y contenido del currículum (junio 2026)
+├── LICENSE                # Licencia MIT del proyecto
+└── README.md              # Documentación del portafolio
+```
 
-### Advanced Usage
+---
 
-After installation, run `npm install` and then run `gulp dev` which will open up a preview of the template in your default browser, watch for changes to core template files, and live reload the browser when changes are saved. You can view the `gulpfile.js` to see which tasks are included with the dev environment.
+## 🚀 Uso Local y Despliegue
 
-#### Gulp Tasks
+### Previsualización Local
+Dado que el proyecto utiliza módulos estándar y archivos estáticos, puedes abrir `index.html` directamente en tu navegador o levantar un servidor web local liviano. Por ejemplo:
 
-- `gulp` the default task that builds everything
-- `gulp dev` browserSync opens the project in your default browser and live reloads when changes are made
-- `gulp css` compiles SCSS files into CSS and minifies the compiled CSS
-- `gulp js` minifies the themes JS file
-- `gulp vendor` copies dependencies from node_modules to the vendor directory
+```bash
+# Usando Python (cualquier versión 3)
+python3 -m http.server 8080
+```
+Luego navega a `http://localhost:8080`.
 
-You must have npm and Gulp installed globally on your machine in order to use these features.
-
-## Troubleshooting and Help
-
-Start Bootstrap has a public Slack channel which is a great place to ask questions about this template and all things related to Start Bootstrap.
-
-**[Click here to join the Slack channel!](https://startbootstrap-slack.herokuapp.com/)**
-
-## Bugs and Issues
-
-Have a bug or an issue with this template? [Open a new issue](https://github.com/BlackrockDigital/startbootstrap-resume/issues) here on GitHub or leave a comment on the [template overview page at Start Bootstrap](http://startbootstrap.com/template-overviews/resume/).
-
-## About
-
-Start Bootstrap is an open source library of free Bootstrap templates and themes. All of the free templates and themes on Start Bootstrap are released under the MIT license, which means you can use them for any purpose, even for commercial projects.
-
-* https://startbootstrap.com
-* https://twitter.com/SBootstrap
-
-Start Bootstrap was created by and is maintained by **[David Miller](http://davidmiller.io/)**, Owner of [Blackrock Digital](http://blackrockdigital.io/).
-
-* http://davidmiller.io
-* https://twitter.com/davidmillerskt
-* https://github.com/davidtmiller
-
-Start Bootstrap is based on the [Bootstrap](http://getbootstrap.com/) framework created by [Mark Otto](https://twitter.com/mdo) and [Jacob Thorton](https://twitter.com/fat).
-
-## Copyright and License
-
-Copyright 2013-2018 Blackrock Digital LLC. Code released under the [MIT](https://github.com/BlackrockDigital/startbootstrap-resume/blob/gh-pages/LICENSE) license.
+### Despliegue en GitHub Pages
+Los cambios en la rama `master` se publican automáticamente en GitHub Pages.
