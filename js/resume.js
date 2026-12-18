@@ -49,14 +49,25 @@ document.addEventListener('DOMContentLoaded', () => {
     navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
   });
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // Cerrar menú al hacer clic en un enlace
+  const closeNavMenu = () => {
+    navToggle.classList.remove('open');
+    navMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Abrir menú');
+  };
+
   navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navToggle.classList.remove('open');
-      navMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Abrir menú');
-    });
+    link.addEventListener('click', closeNavMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+      closeNavMenu();
+      navToggle.focus();
+    }
   });
 
   // Cambiar tamaño de la barra al hacer scroll
@@ -75,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cursorGlow = document.getElementById('cursor-glow');
 
   // Solo activar en dispositivos con puntero (no táctiles)
-  if (window.matchMedia('(pointer: fine)').matches) {
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     document.addEventListener('mousemove', (e) => {
       cursorGlow.style.left = `${e.clientX}px`;
       cursorGlow.style.top = `${e.clientY}px`;
@@ -119,10 +130,11 @@ document.addEventListener('DOMContentLoaded', () => {
         menuLinks.forEach(link => {
           if (link.getAttribute('href') === `#${id}`) {
             link.classList.add('active-link');
-            // Estilo extra para el enlace activo
+            link.setAttribute('aria-current', 'location');
             link.style.color = 'var(--text-primary)';
           } else {
             link.classList.remove('active-link');
+            link.removeAttribute('aria-current');
             link.style.color = '';
           }
         });
@@ -153,11 +165,18 @@ document.addEventListener('DOMContentLoaded', () => {
     constructor(txtElement, words, wait = 3000) {
       this.txtElement = txtElement;
       this.words = words;
-      this.txt = '';
       this.wordIndex = 0;
       this.wait = parseInt(wait, 10);
-      this.type();
-      this.isDeleting = false;
+      const initialText = txtElement.textContent.trim();
+      if (initialText && initialText === words[0]) {
+        this.txt = initialText;
+        this.isDeleting = true;
+        setTimeout(() => this.type(), this.wait);
+      } else {
+        this.txt = '';
+        this.isDeleting = false;
+        this.type();
+      }
     }
 
     type() {
@@ -203,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const typewriterElement = document.getElementById('typewriter-text');
-  if (typewriterElement) {
+  if (typewriterElement && !prefersReducedMotion) {
     const words = JSON.parse(typewriterElement.getAttribute('data-words'));
     new TypeWriter(typewriterElement, words, 2000);
   }
