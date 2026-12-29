@@ -1,0 +1,24 @@
+---
+import type { PortfolioData } from '../data/types';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+---
+
+<!-- Pie de página -->
+<footer class="footer">
+  <div class="footer-content">
+    <p>{data.footer.copyright}</p>
+    <div class="footer-tech">
+      <span>{data.footer.builtWith}</span>
+      <div class="footer-badges" aria-hidden="true">
+        <span>ASTRO</span>
+        <span>CSS</span>
+        <span>TS</span>
+      </div>
+    </div>
+  </div>
+</footer>

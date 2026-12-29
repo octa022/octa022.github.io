@@ -1,58 +1,58 @@
-# Portafolio Personal - Octavio Torres
+# Portafolio Personal — Octavio Torres
 
-Este repositorio contiene el código fuente de mi sitio web de portafolio y currículum (CV) personal, alojado en GitHub Pages en [octa022.github.io](https://octa022.github.io/).
-
-El sitio ha sido completamente rediseñado y modernizado en **junio de 2026** para ofrecer una experiencia estética premium, interactiva y ultra rápida.
+Código fuente del portafolio y CV web de **Octavio Torres** ([octa022.github.io](https://octa022.github.io/)), construido con **Astro**, **TypeScript** y **CSS modular** para desplegarse como sitio estático en GitHub Pages.
 
 ---
 
-## 🎨 Características del Diseño
+## Características principales
 
-*   **Dark-First & Glow:** Estética oscura predeterminada con sutiles efectos de brillo neón en contornos y tarjetas interactivas.
-*   **Modo Claro / Oscuro:** Alternador de tema funcional ubicado en el menú superior con almacenamiento de preferencia local (`localStorage`).
-*   **Efecto Cursor Glow:** Un sutil gradiente radial sigue el puntero del mouse en pantallas de escritorio para aportar dinamismo.
-*   **Efecto Máquina de Escribir:** Animación nativa sobre el subtítulo de la presentación para alternar dinámicamente los roles profesionales.
-*   **Animaciones de Scroll:** Los elementos de la trayectoria y habilidades se deslizan con suavidad al entrar en el campo de visión del usuario mediante `IntersectionObserver`.
-*   **Navegación Inteligente (ScrollSpy):** El menú superior flotante tiene efecto esmerilado (*glassmorphism*) y detecta automáticamente en qué sección te encuentras para resaltarla.
-
----
-
-## 🛠️ Tecnologías y Rendimiento
-
-Para maximizar la velocidad y simplificar el mantenimiento, se eliminaron todas las dependencias pesadas:
-*   **Sin jQuery:** Toda la interactividad está construida en **Vanilla JavaScript** (ES6+).
-*   **Sin Bootstrap:** Estilos construidos a medida con **Vanilla CSS** utilizando variables de CSS, Flexbox y CSS Grid.
-*   **Iconografía:** FontAwesome cargado de forma optimizada mediante CDN.
-*   **Tipografía:** Fuentes premium `Outfit` e `Inter` provistas por Google Fonts.
+- **Bilingüe estático (`ES` / `EN`):** rutas independientes `/` y `/en/` con etiquetas `hreflang`, `canonical`, Open Graph bilingüe y datos estructurados JSON-LD (`ProfilePage` + `Person`).
+- **Tema Oscuro / Claro sin parpadeo:** estética dark-first (`#0a0c16` + azul `#2979ff` y violeta `#8b5cf6`) con preferencia persistida en `localStorage`.
+- **Rendimiento optimizado:** generación 100% estática, iconos SVG inline (sin CDN externos), foto del Hero convertida automáticamente a WebP (`fetchpriority="high"`) y ~2.4 kB gzip de JS cliente.
+- **Timeline con rama Git animada:** trazado SVG sincronizado al scroll que representa visualmente roles en paralelo (`feature/freelance`) y se adapta a móvil automáticamente.
+- **Divulgación progresiva y accesibilidad:** bloque *Core Stack* + acordeones de habilidades, trayectoria previa (2012–2017) y certificaciones plegables, contacto con botón `COPIAR`, WhatsApp, enlace al CV en PDF, `skip-link`, `:focus-visible` y soporte `prefers-reduced-motion`.
 
 ---
 
-## 📁 Estructura del Proyecto
+## Estructura del proyecto
 
-```
-├── css/
-│   └── resume.css         # Hoja de estilos con variables de diseño, temas y animaciones
-├── js/
-│   └── resume.js          # Lógica en JS nativo (ScrollSpy, temas, typewriter, cursor glow)
-├── img/
-│   └── octa.jpeg          # Fotografía de perfil profesional
-├── index.html             # Estructura del sitio y contenido del currículum (junio 2026)
-├── LICENSE                # Licencia MIT del proyecto
-└── README.md              # Documentación del portafolio
+```text
+├── .github/workflows/deploy.yml   # Despliegue automático a GitHub Pages
+├── public/                        # Assets estáticos (favicon, OG image, robots.txt, sitemap.xml)
+├── src/
+│   ├── assets/                    # Imágenes procesadas por Astro (WebP)
+│   ├── components/                # Componentes modulares (.astro) e iconos SVG inline
+│   ├── data/                      # Datos tipados por idioma (cv.es.ts, cv.en.ts, types.ts)
+│   ├── layouts/                   # BaseLayout.astro (SEO, JSON-LD y tema inicial)
+│   ├── pages/                     # Rutas / (ES) y /en/ (EN)
+│   ├── scripts/                   # Interactividad cliente en TypeScript (portfolio.ts)
+│   └── styles/                    # Sistema de diseño y variables CSS (global.css)
+├── DESIGN.md                      # Documentación del sistema de diseño
+└── astro.config.mjs               # Configuración de Astro e i18n
 ```
 
 ---
 
-## 🚀 Uso Local y Despliegue
+## Desarrollo local
 
-### Previsualización Local
-Dado que el proyecto utiliza módulos estándar y archivos estáticos, puedes abrir `index.html` directamente en tu navegador o levantar un servidor web local liviano. Por ejemplo:
+Requisitos: **Node.js 20+** y **npm**.
 
 ```bash
-# Usando Python (cualquier versión 3)
-python3 -m http.server 8080
-```
-Luego navega a `http://localhost:8080`.
+# Instalar dependencias
+npm install
 
-### Despliegue en GitHub Pages
-Los cambios en la rama `master` se publican automáticamente en GitHub Pages.
+# Levantar servidor de desarrollo (http://localhost:4321)
+npm run dev
+
+# Compilar sitio estático en dist/
+npm run build
+
+# Previsualizar el build de producción
+npm run preview
+```
+
+---
+
+## Despliegue en GitHub Pages
+
+El proyecto incluye [.github/workflows/deploy.yml](.github/workflows/deploy.yml) usando `withastro/action`. En la configuración del repositorio (**Settings → Pages → Build and deployment**), selecciona **GitHub Actions** como fuente para publicar automáticamente al actualizar la rama `dev`.

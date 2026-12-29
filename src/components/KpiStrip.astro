@@ -1,0 +1,28 @@
+---
+import type { PortfolioData } from '../data/types';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+---
+
+<!-- Métricas de impacto -->
+<div class="kpi-strip scroll-anim">
+  {
+    data.kpis.map((kpi) => (
+      <div class="kpi-card">
+        <span
+          class="kpi-value"
+          data-kpi-target={kpi.numericTarget}
+          data-kpi-prefix={kpi.prefix ?? ''}
+          data-kpi-suffix={kpi.suffix ?? ''}
+        >
+          {kpi.value}
+        </span>
+        <span class="kpi-label">{kpi.label}</span>
+      </div>
+    ))
+  }
+</div>

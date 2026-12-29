@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import type { PortfolioData } from '../data/types';
+import Icon from './Icon.astro';
+import octaPortrait from '../assets/octa.jpeg';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const { hero, socials } = data;
+---
+
+<!-- Hero principal -->
+<section class="hero-section" id="about">
+  <div class="hero-aurora" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-text-side">
+      <div class="badge-glow">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>{hero.badge}</span>
+      </div>
+
+      <h1 class="hero-title">
+        {hero.greeting} <span class="text-gradient">{hero.name}</span>
+      </h1>
+
+      <p class="hero-positioning">
+        {hero.positioningPrefix}{' '}
+        <span
+          class="hero-dynamic-word"
+          id="hero-dynamic-word"
+          data-words={JSON.stringify(hero.positioningWords)}
+        >
+          {hero.positioningWords[0]}
+        </span>
+      </p>
+
+      <ul class="hero-pillars">
+        {hero.pillars.map((pillar) => <li>{pillar}</li>)}
+      </ul>
+
+      <p class="hero-description">{hero.description}</p>
+
+      <div class="hero-dock">
+        <a href={hero.cvHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <Icon name="download" />
+          <span>{hero.downloadCv}</span>
+        </a>
+        <a href="#contact" class="btn btn-secondary">{hero.contactCta}</a>
+        <div class="hero-dock-socials">
+          {
+            socials.map((item) => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-btn"
+                aria-label={item.ariaLabel}
+              >
+                <Icon name={item.icon} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual-side">
+      <div class="profile-card-wrapper">
+        <div class="profile-glow" aria-hidden="true"></div>
+        <div class="profile-card">
+          <Image
+            src={octaPortrait}
+            alt={hero.photoAlt}
+            class="profile-img"
+            width={320}
+            height={320}
+            format="webp"
+            quality={85}
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div class="profile-info">
+            <h3>{hero.profileName}</h3>
+            <p><Icon name="map-pin" /> {hero.location}</p>
+            <p>
+              <a
+                href={hero.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="profile-whatsapp-link"
+                aria-label={hero.whatsappAriaLabel}
+              >
+                <Icon name="whatsapp" />
+                <span>{hero.phone}</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

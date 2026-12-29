@@ -1,0 +1,37 @@
+---
+import type { PortfolioData } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const { educationSection } = data;
+---
+
+<!-- Formación académica -->
+<section class="section scroll-anim" id="education">
+  <div class="section-header">
+    <span class="section-tagline">{educationSection.tagline}</span>
+    <h2 class="section-title">{educationSection.title}</h2>
+  </div>
+
+  <div class="education-grid">
+    {
+      educationSection.items.map((edu) => (
+        <article class="education-card card-glow">
+          <div class="edu-icon">
+            <Icon name={edu.icon} />
+          </div>
+          <div class="edu-details">
+            <span class="edu-date">{edu.date}</span>
+            <h3>{edu.degree}</h3>
+            <h4>{edu.institution}</h4>
+            <p>{edu.description}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

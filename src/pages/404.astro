@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { cvEs } from '../data/cv.es';
+---
+
+<BaseLayout data={cvEs} titleOverride="404 | Página no encontrada — Octavio Torres" noindex={true}>
+  <Navbar data={cvEs} />
+  <main class="content-container" id="main-content">
+    <section class="not-found-section">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="not-found-card">
+        <span class="not-found-code text-gradient">404</span>
+        <h1>Página no encontrada</h1>
+        <p>
+          La ruta que buscas no existe o fue movida. Puedes volver al portafolio en español o en
+          inglés.
+        </p>
+        <div class="not-found-actions">
+          <a href="/" class="btn btn-primary">Ir al inicio (ES)</a>
+          <a href="/en/" class="btn btn-secondary">Go to Home (EN)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer data={cvEs} />
+</BaseLayout>

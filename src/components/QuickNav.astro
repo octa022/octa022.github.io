@@ -1,0 +1,27 @@
+---
+import type { PortfolioData } from '../data/types';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const visibleItems = data.quickNav.items
+  .filter((item) => !item.requiresProjects || data.features.showProjects)
+  .map((item, idx) => ({
+    ...item,
+    num: String(idx + 1).padStart(2, '0'),
+  }));
+---
+
+<!-- Navegación rápida lateral -->
+<aside class="quick-nav" aria-label={data.quickNav.ariaLabel}>
+  {
+    visibleItems.map((item) => (
+      <a class="quick-nav-link" href={`#${item.id}`} data-quick-target={item.id}>
+        <span class="quick-nav-num">{item.num}.</span>
+        <span>{item.label}</span>
+      </a>
+    ))
+  }
+</aside>

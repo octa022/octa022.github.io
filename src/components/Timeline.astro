@@ -1,0 +1,114 @@
+---
+import type { PortfolioData } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const { experienceSection } = data;
+const softwareItems = experienceSection.items.filter((item) => !item.isPriorEngineering);
+const priorItems = experienceSection.items.filter((item) => item.isPriorEngineering);
+---
+
+<!-- Trayectoria profesional -->
+<section class="section scroll-anim" id="experience">
+  <div class="section-header">
+    <span class="section-tagline">{experienceSection.tagline}</span>
+    <h2 class="section-title">{experienceSection.title}</h2>
+  </div>
+
+  <div class="timeline-wrapper">
+    <div class="timeline-graph" id="timelineGraph">
+      <svg class="timeline-svg" id="timelineSvg" aria-hidden="true">
+        <path class="timeline-track-main" id="timelineTrackMain" d="" />
+        <path class="timeline-track-branch" id="timelineTrackBranch" d="" />
+        <path class="timeline-path-main" id="timelinePathMain" d="" />
+        <path class="timeline-path-branch" id="timelinePathBranch" d="" />
+      </svg>
+
+      <div class="timeline-list">
+        {
+          softwareItems.map((item) => (
+            <article
+              class={`timeline-item ${item.branch === 'parallel' ? 'is-parallel' : ''}`}
+              data-branch={item.branch ?? 'main'}
+            >
+              <div class="timeline-dot" aria-hidden="true" />
+              <div class="card-glow">
+                <div class="timeline-card-top">
+                  <span class="timeline-date">{item.date}</span>
+                  {item.branchLabel && (
+                    <span class="timeline-branch-pill">
+                      <Icon name="code-branch" />
+                      <span>{item.branchLabel}</span>
+                    </span>
+                  )}
+                </div>
+
+                <h3 class="timeline-role">{item.role}</h3>
+                <span class="timeline-company">{item.company}</span>
+
+                <ul class="timeline-bullets">
+                  {item.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+
+                <div class="stack-pills">
+                  {item.stack.map((tech) => (
+                    <span class="stack-pill">{tech}</span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      priorItems.length > 0 && (
+        <>
+          <div class="prior-toggle-wrap">
+            <button
+              type="button"
+              class="btn btn-ghost"
+              id="priorToggle"
+              aria-expanded="false"
+              aria-controls="priorEngineeringPanel"
+              data-label-show={experienceSection.priorToggleShow}
+              data-label-hide={experienceSection.priorToggleHide}
+            >
+              <Icon name="history" />
+              <span>{experienceSection.priorToggleShow}</span>
+            </button>
+          </div>
+
+          <div class="prior-engineering-panel" id="priorEngineeringPanel" hidden>
+            <div class="prior-grid">
+              {priorItems.map((item) => (
+                <article class="prior-card card-glow">
+                  <span class="timeline-date">{item.date}</span>
+                  <h3>{item.role}</h3>
+                  <span class="timeline-company">{item.company}</span>
+                  <ul class="timeline-bullets">
+                    {item.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                  <div class="stack-pills">
+                    {item.stack.map((tech) => (
+                      <span class="stack-pill">{tech}</span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </>
+      )
+    }
+  </div>
+</section>

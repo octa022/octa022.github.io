@@ -1,0 +1,76 @@
+---
+import type { PortfolioData } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const isEs = data.locale === 'es';
+---
+
+<!-- Navegación principal -->
+<header>
+  <nav class="navbar" id="mainNav" aria-label={data.nav.ariaLabel}>
+    <div class="nav-container">
+      <a class="nav-logo" href="#page-top">
+        <span>Octavio<span class="text-accent">.</span>Torres</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label={data.nav.openMenu}
+        aria-controls="navMenu"
+        aria-expanded="false"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about">{data.nav.home}</a></li>
+          {
+            data.features.showProjects && (
+              <li>
+                <a class="nav-link" href="#projects">
+                  {data.nav.projects}
+                </a>
+              </li>
+            )
+          }
+          <li><a class="nav-link" href="#experience">{data.nav.experience}</a></li>
+          <li><a class="nav-link" href="#skills">{data.nav.skills}</a></li>
+          <li><a class="nav-link" href="#education">{data.nav.education}</a></li>
+          <li><a class="nav-link" href="#contact">{data.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <a
+          class="lang-switch"
+          href={data.nav.langSwitchHref}
+          aria-label={data.nav.langSwitchLabel}
+        >
+          <span class={isEs ? 'lang-active' : ''}>ES</span>
+          <span class="lang-sep">|</span>
+          <span class={!isEs ? 'lang-active' : ''}>EN</span>
+        </a>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label={data.nav.toggleTheme}
+        >
+          <Icon name="moon" class="icon-dark" />
+          <Icon name="sun" class="icon-light" />
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>

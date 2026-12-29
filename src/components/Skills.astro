@@ -1,0 +1,58 @@
+---
+import type { PortfolioData } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const { skillsSection } = data;
+---
+
+<!-- Habilidades y stack -->
+<section class="section scroll-anim" id="skills">
+  <div class="section-header">
+    <span class="section-tagline">{skillsSection.tagline}</span>
+    <h2 class="section-title">{skillsSection.title}</h2>
+  </div>
+
+  <div class="core-stack-block">
+    <span class="core-stack-label">{skillsSection.coreLabel}</span>
+    <div class="core-stack-grid">
+      {
+        skillsSection.coreStack.map((skill) => (
+          <div class="core-pill">
+            <Icon name={skill.icon} class={`tone-${skill.tone}`} />
+            <span>{skill.name}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="skills-accordions">
+    {
+      skillsSection.groups.map((group) => (
+        <details class="skill-accordion" open={group.defaultOpen}>
+          <summary>
+            <div class="accordion-title-group">
+              <span class={`accordion-icon tone-${group.tone}`}>
+                <Icon name={group.icon} />
+              </span>
+              <span>{group.title}</span>
+              <span class="accordion-count">({group.items.length})</span>
+            </div>
+            <Icon name="chevron-down" class="accordion-chevron" />
+          </summary>
+
+          <div class="accordion-body">
+            {group.items.map((item) => (
+              <span class="skill-tag">{item}</span>
+            ))}
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</section>

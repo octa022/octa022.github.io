@@ -1,0 +1,49 @@
+---
+import type { PortfolioData } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const { certificationsSection } = data;
+---
+
+<!-- Certificaciones -->
+<section class="section scroll-anim" id="certifications">
+  <div class="cert-header-row">
+    <div class="section-header">
+      <span class="section-tagline">{certificationsSection.tagline}</span>
+      <h2 class="section-title">{certificationsSection.title}</h2>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-ghost"
+      id="certToggle"
+      aria-expanded="false"
+      data-label-show={certificationsSection.showMoreLabel}
+      data-label-hide={certificationsSection.showLessLabel}
+    >
+      <span>{certificationsSection.showMoreLabel}</span>
+    </button>
+  </div>
+
+  <div class="cert-grid" id="certGrid">
+    {
+      certificationsSection.items.map((cert, index) => {
+        const isExtra = index >= certificationsSection.initialCount;
+        return (
+          <article class={`cert-card card-glow ${isExtra ? 'is-extra' : ''}`} hidden={isExtra}>
+            <Icon name="award" class="cert-icon" />
+            <div>
+              <h3>{cert.title}</h3>
+              <span>{cert.issuer}</span>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

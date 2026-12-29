@@ -1,0 +1,74 @@
+---
+import type { PortfolioData } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const { contactSection, socials, hero } = data;
+---
+
+<!-- Contacto -->
+<section class="contact-section scroll-anim" id="contact">
+  <div class="contact-card">
+    <span class="section-tagline">{contactSection.tagline}</span>
+    <h2 class="contact-title">{contactSection.title}</h2>
+    <p class="contact-subtitle">{contactSection.subtitle}</p>
+
+    <div class="contact-email-row">
+      <a href={`mailto:${contactSection.email}`} class="contact-email-link">
+        {contactSection.email}
+      </a>
+      <button
+        type="button"
+        class="copy-email-btn"
+        id="copyEmailBtn"
+        data-email={contactSection.email}
+        data-copy-label={contactSection.copyLabel}
+        data-copied-label={contactSection.copiedLabel}
+        aria-live="polite"
+      >
+        <Icon name="copy" />
+        <span>{contactSection.copyLabel}</span>
+      </button>
+    </div>
+
+    <div class="contact-links">
+      <a
+        href={hero.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-text-link"
+        aria-label={hero.whatsappAriaLabel}
+      >
+        WHATSAPP
+      </a>
+      {
+        socials.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-text-link"
+          >
+            {item.label.toUpperCase()}
+          </a>
+        ))
+      }
+      <a
+        href={hero.cvHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-text-link"
+      >
+        {contactSection.downloadCvLabel}
+      </a>
+    </div>
+
+    <a href="#page-top" class="back-to-top" aria-label={contactSection.backToTopLabel}>
+      <Icon name="arrow-up" />
+    </a>
+  </div>
+</section>

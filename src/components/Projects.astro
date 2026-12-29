@@ -1,0 +1,55 @@
+---
+import type { PortfolioData } from '../data/types';
+
+interface Props {
+  data: PortfolioData;
+}
+
+const { data } = Astro.props;
+const { projectsSection } = data;
+---
+
+<!-- Casos destacados -->
+<section class="section scroll-anim" id="projects">
+  <div class="section-header">
+    <span class="section-tagline">{projectsSection.tagline}</span>
+    <h2 class="section-title">{projectsSection.title}</h2>
+  </div>
+
+  <div class="projects-grid">
+    {
+      projectsSection.items.map((project) => (
+        <article class="project-card card-glow">
+          <div class="project-preview" aria-hidden="true">
+            <div class="project-preview-dots">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div class="project-preview-bars">
+              <span style="height: 45%" />
+              <span style="height: 75%" />
+              <span style="height: 100%" />
+            </div>
+          </div>
+
+          <div class="project-meta">
+            <span class="project-category">{project.category}</span>
+            {project.privateLabel && (
+              <span class="project-badge-private">{project.privateLabel}</span>
+            )}
+          </div>
+
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+
+          <div class="stack-pills">
+            {project.stack.map((tech) => (
+              <span class="stack-pill">{tech}</span>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

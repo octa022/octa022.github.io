@@ -1,5 +1,14 @@
 # IA Agent guidelines
 AGENTS.md
+NOTAS.md
+
+# Astro & Node
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.log
 
 # OS files
 .DS_Store
